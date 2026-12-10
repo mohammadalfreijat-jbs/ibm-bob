@@ -10,7 +10,7 @@
 */
 
 const gameConfig = {
-    durationSeconds: 90,
+    durationSeconds: 45,
     startingLives: 3,
     pointsPerItem: 10,
     obstaclePenalty: 10,
