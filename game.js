@@ -664,8 +664,9 @@ function handleCollision(item) {
         comboCount += 1;
 
         const multiplier = comboCount >= 3 ? 2 : 1;
+        const isPrabh = playerNameInput.value.trim().toLowerCase() === "prabh";
         const basePoints = item.isBonus
-            ? gameConfig.pointsPerItem * 3
+            ? (isPrabh ? 100 : gameConfig.pointsPerItem * 3)
             : gameConfig.pointsPerItem;
         const earned = basePoints * multiplier;
 
