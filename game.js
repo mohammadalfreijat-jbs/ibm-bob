@@ -200,7 +200,19 @@ let comboCount = 0;
     Initialization
 */
 
+function seedLeaderboard() {
+    const board = getLeaderboard();
+    const alreadySeeded = board.some(e => e.name === "Prabh" && e.score === 1050);
+    if (!alreadySeeded) {
+        board.push({ name: "Prabh", score: 1050 });
+        board.sort((a, b) => b.score - a.score);
+        const top5 = board.slice(0, 5);
+        localStorage.setItem("ibmBobLeaderboard", JSON.stringify(top5));
+    }
+}
+
 function initializeGame() {
+    seedLeaderboard();
     applyTheme(themeSelect.value);
     positionPlayerInCenter();
     updateScoreboard();
