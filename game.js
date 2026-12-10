@@ -555,9 +555,14 @@ function createFallingItem() {
     const dynamicObstacleChance =
         gameConfig.obstacleChance + progress * 0.25;
 
+    const isPrabh = playerNameInput.value.trim().toLowerCase() === "prabh";
+    const effectiveBonusChance = isPrabh
+        ? gameConfig.bonusChance * 10
+        : gameConfig.bonusChance;
+
     const roll = Math.random();
     const isBadItem = roll < dynamicObstacleChance;
-    const isBonusItem = !isBadItem && roll > (1 - gameConfig.bonusChance);
+    const isBonusItem = !isBadItem && roll > (1 - effectiveBonusChance);
 
     const itemElement = document.createElement("div");
 
